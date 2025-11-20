@@ -586,26 +586,31 @@
 </section>
 
         
-        <section id="pengalaman" class="py-16 md:py-24 px-4">
-          <h2 class="text-3xl font-bold text-center mb-8 animate-on-scroll">Pengalaman</h2>
-          <div class="flex flex-col gap-6 max-w-3xl mx-auto">
-            <?php $__empty_1 = true; $__currentLoopData = $experiences; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $exp): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-              <div class="animate-on-scroll flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-500 hover:scale-[1.02]"
-                   style="transition-delay: <?php echo e($loop->index*100); ?>ms;">
+<section id="pengalaman" class="py-16 md:py-24 px-4">
+    <h2 class="text-3xl font-bold text-center mb-8 animate-on-scroll">Pengalaman</h2>
+    <div class="flex flex-col gap-6 max-w-3xl mx-auto">
+        <?php $__empty_1 = true; $__currentLoopData = $experiences; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $exp): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+            <div class="animate-on-scroll flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-500 hover:scale-[1.02]"
+                 style="transition-delay: <?php echo e($loop->index*100); ?>ms;">
                 <div class="flex-shrink-0 size-12 rounded-lg bg-white/10 flex items-center justify-center">
-                  <span class="material-symbols-outlined text-primary text-3xl">corporate_fare</span>
+                    <span class="material-symbols-outlined text-primary text-3xl">corporate_fare</span>
                 </div>
                 <div class="flex flex-col gap-1">
-                  <p class="text-[#9CA3AF] text-sm"><?php echo e($exp->tahun_mulai); ?> - <?php echo e($exp->tahun_selesai ?? 'Sekarang'); ?></p>
-                  <h3 class="text-white font-bold"><?php echo e($exp->posisi); ?> di <?php echo e($exp->perusahaan); ?></h3>
-                  <p class="text-[#E5E7EB] text-sm mt-2"><?php echo e($exp->deskripsi); ?></p>
+                    <p class="text-[#9CA3AF] text-sm"><?php echo e($exp->tahun_mulai); ?> - <?php echo e($exp->tahun_selesai ?? 'Sekarang'); ?></p>
+                    <h3 class="text-white font-bold">
+                        <?php echo e($exp->jabatan ? $exp->jabatan . ' di ' : ''); ?><?php echo e($exp->organisasi); ?>
+
+                    </h3>
+                    <?php if($exp->deskripsi): ?>
+                        <p class="text-[#E5E7EB] text-sm mt-2"><?php echo e($exp->deskripsi); ?></p>
+                    <?php endif; ?>
                 </div>
-              </div>
-            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-              <p class="text-center text-gray-400">Belum ada pengalaman.</p>
-            <?php endif; ?>
-          </div>
-        </section>
+            </div>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+            <p class="text-center text-gray-400">Belum ada pengalaman.</p>
+        <?php endif; ?>
+    </div>
+</section>
 
        
 <section id="pendidikan" class="py-16 md:py-24 px-4">
@@ -664,14 +669,6 @@
                 <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
               </div>
               <span>Instagram</span>
-            </a>
-            
-            <!-- Email -->
-            <a href="mailto:rifkipriatna4@gmail.com" class="contact-card animate-on-scroll">
-              <div class="contact-icon">
-                <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
-              </div>
-              <span>Email</span>
             </a>
             
             <!-- WhatsApp -->
